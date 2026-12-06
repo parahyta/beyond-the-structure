@@ -5,9 +5,10 @@ import { useChapter } from "@/hooks/useChapter";
 import { Hero } from "@/features/hero/Hero";
 import { SummarySection } from "@/features/professional/SummarySection";
 import { EducationSection } from "@/features/professional/EducationSection";
+import { ExperienceSection } from "@/features/professional/ExperienceSection";
 
 export function App() {
-  const chapter = useChapter();
+  const { chapter, activeExperienceId } = useChapter();
 
   const narrativeSections = sections.filter(
     (section) =>
@@ -45,6 +46,14 @@ export function App() {
 
             case "education":
               return <EducationSection key={section.id} />;
+
+            case "experience":
+              return (
+                <ExperienceSection
+                  key={section.id}
+                  activeExperienceId={activeExperienceId}
+                />
+              );
 
             default:
               return (

@@ -24,7 +24,7 @@
 
 /* Editorial section headings */
 
-.content-section > h2 {
+.content-section h2 {
   margin-bottom: 30px;
 }
 
@@ -65,6 +65,89 @@
   color: var(--muted-foreground);
 }
 
+/* Professional experience timeline */
+
+.experience-intro {
+  margin-bottom: 42px;
+}
+
+.experience-entry {
+  padding: 34px 0 36px 24px;
+  border-left: 1px solid var(--border);
+  position: relative;
+  scroll-margin-top: 20px;
+}
+
+.experience-entry::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 40px;
+  width: 7px;
+  height: 7px;
+  background: var(--background);
+  border: 1px solid var(--copper);
+}
+
+.experience-entry.current::before {
+  background: var(--copper);
+}
+
+.experience-entry + .experience-entry {
+  border-top: 1px solid var(--border);
+}
+
+.experience-date {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted-foreground);
+  margin-bottom: 15px;
+}
+
+.experience-date span:last-child {
+  color: var(--copper);
+  white-space: nowrap;
+}
+
+.experience-entry h3 {
+  font-size: 24px;
+  line-height: 1.35;
+  margin-bottom: 18px;
+}
+
+.experience-role {
+  font-size: 12px;
+  line-height: 1.8;
+  margin-bottom: 22px;
+}
+
+.experience-role span {
+  color: var(--muted-foreground);
+  display: block;
+}
+
+.experience-entry ul {
+  margin: 0;
+  padding-left: 13px;
+  list-style-type: disc;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted-foreground);
+}
+
+.experience-entry li {
+  padding-left: 5px;
+  margin-bottom: 11px;
+}
+
+.experience-entry li::marker {
+  color: var(--copper);
+  font-size: 8px;
+}
+
 /* Large desktop */
 
 @media (min-width: 1500px) {
@@ -72,8 +155,12 @@
     font-size: 17px;
   }
 
-  .content-section > h2 {
+  .content-section h2 {
     font-size: 44px;
+  }
+
+  .experience-entry ul {
+    font-size: 14px;
   }
 }
 
@@ -87,5 +174,18 @@
   .summary-text {
     font-size: 14px;
     line-height: 1.9;
+  }
+
+  .experience-entry {
+    padding-left: 20px;
+    scroll-margin-top: var(--mobile-studio-height, 0px);
+  }
+
+  .experience-entry h3 {
+    font-size: 23px;
+  }
+
+  .experience-entry ul {
+    font-size: 12px;
   }
 }

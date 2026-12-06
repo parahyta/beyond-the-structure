@@ -1,10 +1,18 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { profile } from "@/content/profile";
 import { App } from "@/app/App";
 import { sections } from "@/content/sections";
 import { education } from "@/content/education";
 import { professionalSummary } from "@/content/summary";
+import { experiences } from "@/content/experience";
+import { ExperienceSection } from "@/features/professional/ExperienceSection";
 
 afterEach(cleanup);
 
@@ -143,5 +151,61 @@ describe("App", () => {
     for (const value of Object.values(education)) {
       expect(educationSection).toHaveTextContent(value);
     }
+  });
+  it("renders every professional experience and responsibility", () => {
+    render(<App />);
+
+    const section = screen.getByRole("region", {
+      name: /From analysis/,
+    });
+
+    expect(within(section).getAllByRole("article")).toHaveLength(
+      experiences.length,
+    );
+
+    for (const experience of experiences) {
+      const entry = within(section).getByRole("article", {
+        name: experience.title,
+      });
+
+      expect(entry).toHaveAttribute("id", experience.id);
+
+      expect(entry).toHaveTextContent(experience.period);
+      expect(entry).toHaveTextContent(experience.role);
+      expect(entry).toHaveTextContent(experience.organization);
+
+      const items = within(entry).getAllByRole("listitem");
+
+      expect(items).toHaveLength(experience.responsibilities.length);
+
+      experience.responsibilities.forEach((responsibility, index) => {
+        expect(items[index]).toHaveTextContent(responsibility);
+      });
+    }
+  });
+
+  it("highlights the selected professional experience", () => {
+    const first = experiences[0];
+    const second = experiences[1];
+
+    const { rerender } = render(
+      <ExperienceSection activeExperienceId={first.id} />,
+    );
+
+    const firstEntry = screen.getByRole("article", {
+      name: first.title,
+    });
+
+    expect(firstEntry).toHaveClass("current");
+
+    rerender(<ExperienceSection activeExperienceId={second.id} />);
+
+    expect(firstEntry).not.toHaveClass("current");
+
+    expect(
+      screen.getByRole("article", {
+        name: second.title,
+      }),
+    ).toHaveClass("current");
   });
 });
