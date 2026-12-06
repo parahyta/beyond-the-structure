@@ -1,0 +1,64 @@
+:root {
+  --background: #f1f1ed;
+  --foreground: #1e2124;
+  --card: var(--background);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: #d2d1cb;
+  --muted: #e1e0da;
+  --muted-foreground: #5e6368;
+  --accent: var(--muted);
+  --border: #b8b9b2;
+  --copper: #8b5e3c;
+  --destructive: oklch(0.55 0.19 30);
+  --grid: oklch(0.45 0.005 250 / 0.12);
+
+  --model-paper: #121316;
+  --model-concrete: #a3a49e;
+  --model-steel: #2e3237;
+  --model-glass: var(--muted-foreground);
+  --model-soil: #3a3530;
+  --model-soil-light: #4a453f;
+  --model-copper: var(--copper);
+  --model-blueprint: var(--copper);
+
+  --radius-small: 2px;
+  --radius-medium: 3px;
+  --radius-large: 4px;
+  --studio-grid-size: 42px;
+  --blueprint-grid-size: 16px;
+}
+
+.model-column {
+  --background: #1a1c1f;
+  --foreground: #d8d9d2;
+  --card: #24272b;
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: var(--card);
+  --muted: var(--card);
+  --muted-foreground: #9a9c96;
+  --accent: #2c3035;
+  --border: #3a3e43;
+  --grid: oklch(0.85 0.005 100 / 0.05);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-copper: var(--copper);
+  --color-destructive: var(--destructive);
+  --color-grid: var(--grid);
+
+  --radius-sm: var(--radius-small);
+  --radius-md: var(--radius-medium);
+  --radius-lg: var(--radius-large);
+}
