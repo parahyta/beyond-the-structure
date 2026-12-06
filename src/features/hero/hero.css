@@ -1,0 +1,274 @@
+/* Editorial eyebrow */
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  line-height: 1.6;
+  color: var(--muted-foreground);
+}
+
+.eyebrow .mark {
+  height: 6px;
+  width: 6px;
+  flex-shrink: 0;
+  background: var(--copper);
+}
+
+/* Hero typography */
+
+.hero h1 {
+  font-size: 72px;
+  line-height: 1.04;
+  margin-top: 32px;
+  font-weight: 500;
+  overflow-wrap: break-word;
+}
+
+.hero-name-line {
+  display: block;
+}
+
+.hero-name-period {
+  color: var(--copper);
+}
+
+.hero-rule {
+  width: 54px;
+  height: 2px;
+  background: var(--copper);
+  margin: 27px 0 24px;
+}
+
+.hero-field {
+  font-size: 13px;
+  max-width: 310px;
+  line-height: 1.85;
+  color: var(--muted-foreground);
+}
+
+.hero-location {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 11px;
+  margin-top: 18px;
+}
+
+/* Editorial actions */
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding-inline: 32px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  text-decoration: none;
+  border: 1px solid transparent;
+  transition:
+    background-color 150ms,
+    color 150ms;
+}
+
+.hero-button svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.hero-button-editorial {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
+  text-transform: uppercase;
+}
+
+.hero-button-editorial:hover {
+  background: color-mix(in oklab, var(--primary) 90%, transparent);
+}
+
+.hero-button-technical {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--foreground);
+}
+
+.hero-button-technical:hover {
+  background: var(--accent);
+}
+
+/* Personal identity */
+
+.hero-personal {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.portrait-slot {
+  width: 78px;
+  height: 95px;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  background: var(--muted);
+}
+
+.portrait-slot svg {
+  width: 26px;
+  height: 26px;
+  color: var(--muted-foreground);
+  stroke-width: 1;
+}
+
+.portrait-slot span {
+  font-family: var(--font-mono);
+  font-size: 7px;
+  text-transform: uppercase;
+}
+
+.personal-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1.8;
+  color: var(--muted-foreground);
+}
+
+.personal-label strong {
+  font-weight: 400;
+  color: var(--foreground);
+  display: block;
+  font-size: 10px;
+}
+
+/* Bottom navigation */
+
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 34px;
+}
+
+.scroll-cue {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+}
+
+.scroll-cue svg {
+  width: 14px;
+  height: 14px;
+}
+
+.edition {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted-foreground);
+}
+
+/* Large desktop */
+
+@media (min-width: 1500px) {
+  .hero h1 {
+    font-size: 86px;
+  }
+
+  .hero {
+    padding-top: 80px;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .hero h1 {
+    font-size: 60px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+  .hero h1 {
+    font-size: 56px;
+    margin-top: 26px;
+  }
+
+  .hero-name-line {
+    display: inline;
+  }
+
+  .hero-field {
+    max-width: 330px;
+  }
+
+  .hero-personal {
+    position: absolute;
+    right: 6%;
+    bottom: 84px;
+    margin: 0;
+  }
+
+  .personal-label {
+    display: none;
+  }
+
+  .portrait-slot {
+    width: 60px;
+    height: 77px;
+  }
+
+  .hero-bottom {
+    margin-top: 32px;
+  }
+
+  .edition {
+    display: none;
+  }
+
+  .hero-actions {
+    max-width: calc(100% - 70px);
+  }
+}
+
+/* Narrow mobile */
+
+@media (max-width: 380px) {
+  .hero h1 {
+    font-size: 48px;
+  }
+
+  .hero-personal {
+    display: none;
+  }
+
+  .hero-actions {
+    max-width: none;
+  }
+}

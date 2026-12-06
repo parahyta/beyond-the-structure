@@ -1,23 +1,25 @@
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
-
+import { profile } from "@/content/profile";
 import { App } from "@/app/App";
 import { sections } from "@/content/sections";
 
 afterEach(cleanup);
 
 describe("App", () => {
-  it("renders the main heading in the main landmark", () => {
+  it("renders the profile heading in the main landmark", () => {
     render(<App />);
 
     const main = screen.getByRole("main");
+    const heading = screen.getByRole("heading", {
+      level: 1,
+    });
 
-    expect(main).toContainElement(
-      screen.getByRole("heading", {
-        level: 1,
-        name: "Beyond The Structure",
-      }),
-    );
+    expect(main).toContainElement(heading);
+
+    for (const name of profile.nameLines) {
+      expect(heading).toHaveTextContent(name);
+    }
   });
 
   it("renders all nine section anchors", () => {
@@ -97,5 +99,25 @@ describe("App", () => {
     fireEvent.click(screen.getByLabelText("Restore model to expanded size"));
 
     expect(main).toHaveAttribute("data-mobile-state", "expanded");
+  });
+
+  it("provides direct access to professional experience", () => {
+    render(<App />);
+
+    expect(
+      screen.getByRole("link", {
+        name: "Explore experience",
+      }),
+    ).toHaveAttribute("href", "#experience");
+  });
+
+  it("provides an accessible portrait placeholder", () => {
+    render(<App />);
+
+    expect(
+      screen.getByRole("img", {
+        name: "Portrait placeholder, authentic photograph pending",
+      }),
+    ).toBeInTheDocument();
   });
 });

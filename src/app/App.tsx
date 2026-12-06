@@ -2,6 +2,7 @@ import { Navigation } from "@/components/layout/Navigation";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { sections } from "@/content/sections";
 import { useChapter } from "@/hooks/useChapter";
+import { Hero } from "@/features/hero/Hero";
 
 export function App() {
   const chapter = useChapter();
@@ -23,11 +24,7 @@ export function App() {
 
       <PageLayout
         chapter={chapter}
-        hero={
-          <section id="hero" className="hero" tabIndex={-1}>
-            <h1>Beyond The Structure</h1>
-          </section>
-        }
+        hero={<Hero />}
         afterNarrative={wideSections.map((section) => (
           <section
             key={section.id}
