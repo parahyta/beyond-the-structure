@@ -2,6 +2,7 @@ import { Navigation } from "@/components/layout/Navigation";
 import { PageLayout } from "@/components/layout/PageLayout";
 import { sections } from "@/content/sections";
 import { useChapter } from "@/hooks/useChapter";
+import { useContentReveal } from "@/hooks/useContentReveal";
 import { Hero } from "@/features/hero/Hero";
 import { SummarySection } from "@/features/professional/SummarySection";
 import { EducationSection } from "@/features/professional/EducationSection";
@@ -14,6 +15,8 @@ import { ContactSection } from "@/features/contact/ContactSection";
 
 export function App() {
   const { chapter, activeExperienceId } = useChapter();
+
+  useContentReveal();
 
   const narrativeSections = sections.filter(
     (section) =>
