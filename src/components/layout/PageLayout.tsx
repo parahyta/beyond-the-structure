@@ -42,7 +42,6 @@ export function PageLayout({
                 {currentSection.index} — {currentSection.label}
                 {" · Conceptual model"}
               </span>
-
               <div
                 className="mobile-model-actions"
                 role="group"
@@ -51,7 +50,11 @@ export function PageLayout({
                 <button
                   type="button"
                   aria-label={
-                    isExpanded ? "Return model to compact size" : "Expand model"
+                    isExpanded
+                      ? "Compact model"
+                      : isMinimized
+                        ? "Restore model to expanded size"
+                        : "Expand model"
                   }
                   aria-controls="studio-preview"
                   onClick={() =>
@@ -63,7 +66,7 @@ export function PageLayout({
 
                 <button
                   type="button"
-                  aria-label={isMinimized ? "Restore model" : "Minimize model"}
+                  aria-label={isMinimized ? "Show model" : "Hide model"}
                   aria-controls="studio-preview"
                   aria-expanded={!isMinimized}
                   onClick={() =>
