@@ -13,7 +13,12 @@ import type { CameraAction, CameraCommand } from "./StructuralScene";
 
 import { resolveChapterId, type SceneChapter } from "./camera/chapterPresets";
 
-import { storyStages, type AssemblyStage } from "./geometry/assemblyStages";
+import {
+  storyStages,
+  storyFocuses,
+  type AssemblyStage,
+  type AssemblyFocus,
+} from "./geometry/assemblyStages";
 
 import "./scene.css";
 
@@ -81,6 +86,10 @@ export function ScenePreview({ chapter }: ScenePreviewProps) {
 
   const stage = manualStage ?? storyStage;
 
+  const focus: AssemblyFocus = followingStory
+    ? storyFocuses[chapterId]
+    : "none";
+
   const mode: BuildingMode = stage === "exterior" ? "exterior" : "structure";
 
   const supportsWebGL = typeof WebGL2RenderingContext !== "undefined";
@@ -141,6 +150,7 @@ export function ScenePreview({ chapter }: ScenePreviewProps) {
       className="structural-scene-preview"
       data-chapter={chapterId}
       data-stage={stage}
+      data-focus={focus}
       data-suggested-mode={storyStage === "exterior" ? "exterior" : "structure"}
       data-following-story={followingStory}
       data-interactive={interactive}
@@ -163,6 +173,7 @@ export function ScenePreview({ chapter }: ScenePreviewProps) {
               interactive={interactive}
               command={command}
               stage={stage}
+              focus={focus}
             />
 
             {/* Camera tools */}

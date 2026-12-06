@@ -20,7 +20,8 @@ import { MathUtils, OrthographicCamera, Spherical, Vector3 } from "three";
 import { zoomCamera } from "./camera/zoomCamera";
 
 import { Building, type BuildingMode } from "./geometry/Building";
-import type { AssemblyStage } from "./geometry/assemblyStages";
+
+import type { AssemblyStage, AssemblyFocus } from "./geometry/assemblyStages";
 
 export type CameraAction =
   | "zoom-in"
@@ -43,6 +44,7 @@ type StructuralSceneProps = {
   interactive: boolean;
   command: CameraCommand | null;
   stage: AssemblyStage;
+  focus: AssemblyFocus;
 };
 
 const MIN_ZOOM = 5;
@@ -245,6 +247,7 @@ export default function StructuralScene({
   interactive,
   command,
   stage,
+  focus,
 }: StructuralSceneProps) {
   const controlsRef = useRef<Controls>(null);
 
@@ -319,7 +322,12 @@ export default function StructuralScene({
         margin={1.35}
         maxDuration={reducedMotion ? 0.001 : 0.65}
       >
-        <Building mode={mode} stage={stage} reducedMotion={reducedMotion} />
+        <Building
+          mode={mode}
+          stage={stage}
+          reducedMotion={reducedMotion}
+          focus={focus}
+        />
 
         <CameraActions command={command} controlsRef={controlsRef} />
       </Bounds>

@@ -4,13 +4,15 @@ import { Frame } from "./Frame";
 import { Foundation } from "./Foundation";
 
 import { AssemblyPart } from "./AssemblyPart";
-import type { AssemblyStage } from "./assemblyStages";
+
+import type { AssemblyStage, AssemblyFocus } from "./assemblyStages";
 
 const materials = {
   concrete: "#D2CFC4",
   steel: "#566169",
   glass: "#78929A",
   base: "#777C7B",
+  highlight: "#C6AA7E",
 };
 
 const SLAB_THICKNESS = 0.14;
@@ -28,6 +30,8 @@ type FloorProps = {
   showFacade: boolean;
   reducedMotion: boolean;
   delay: number;
+  focus: AssemblyFocus;
+  isUpperLevel?: boolean;
 };
 
 function Floor({
@@ -41,6 +45,8 @@ function Floor({
   showFacade,
   reducedMotion,
   delay,
+  focus,
+  isUpperLevel = false,
 }: FloorProps) {
   const [x, , z] = position;
 
@@ -53,8 +59,10 @@ function Floor({
           columnsX={columnsX.map((value) => value - x)}
           columnsZ={columnsZ.map((value) => value - z)}
           corePosition={[-0.8 - x, -0.6 - z]}
-          steelColor={materials.steel}
-          concreteColor={materials.concrete}
+          steelColor={focus === "frame" ? materials.highlight : materials.steel}
+          concreteColor={
+            focus === "core" ? materials.highlight : materials.concrete
+          }
         />
       </AssemblyPart>
 
@@ -67,7 +75,11 @@ function Floor({
         <Block
           position={[0, height + SLAB_THICKNESS / 2, 0]}
           size={[width, SLAB_THICKNESS, depth]}
-          color={materials.concrete}
+          color={
+            focus === "roof" && isUpperLevel
+              ? materials.highlight
+              : materials.concrete
+          }
           surface="concrete"
         />
       </AssemblyPart>
@@ -110,12 +122,14 @@ type BuildingProps = {
   mode?: BuildingMode;
   stage?: AssemblyStage;
   reducedMotion?: boolean;
+  focus?: AssemblyFocus;
 };
 
 export function Building({
   mode = "exterior",
   stage = mode,
   reducedMotion = false,
+  focus = "none",
 }: BuildingProps) {
   const showFacade = stage === "exterior";
 
@@ -150,7 +164,9 @@ export function Building({
         <Foundation
           columnsX={LOWER_COLUMNS_X}
           columnsZ={COLUMNS_Z}
-          concreteColor={materials.concrete}
+          concreteColor={
+            focus === "foundation" ? materials.highlight : materials.concrete
+          }
           baseColor={materials.base}
         />
       </AssemblyPart>
@@ -177,6 +193,7 @@ export function Building({
         showFacade={showFacade}
         reducedMotion={reducedMotion}
         delay={0.1}
+        focus={focus}
       />
 
       {/* First level */}
@@ -191,6 +208,7 @@ export function Building({
         showFacade={showFacade}
         reducedMotion={reducedMotion}
         delay={0.35}
+        focus={focus}
       />
 
       {/* Upper setback */}
@@ -205,6 +223,8 @@ export function Building({
         showFacade={showFacade}
         reducedMotion={reducedMotion}
         delay={0.6}
+        focus={focus}
+        isUpperLevel
       />
     </group>
   );
