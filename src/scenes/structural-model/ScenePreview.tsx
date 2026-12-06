@@ -11,6 +11,12 @@ import type { BuildingMode } from "./geometry/Building";
 
 import type { CameraAction, CameraCommand } from "./StructuralScene";
 
+import {
+  chapterPresets,
+  resolveChapterId,
+  type SceneChapter,
+} from "./camera/chapterPresets";
+
 import "./scene.css";
 
 const StructuralScene = lazy(() => import("./StructuralScene"));
@@ -58,7 +64,14 @@ class SceneErrorBoundary extends Component<
   }
 }
 
-export function ScenePreview() {
+type ScenePreviewProps = {
+  chapter?: SceneChapter;
+};
+
+export function ScenePreview({ chapter }: ScenePreviewProps) {
+  const chapterId = resolveChapterId(chapter);
+  const preset = chapterPresets[chapterId];
+
   const [mode, setMode] = useState<BuildingMode>("exterior");
 
   const [interactive, setInteractive] = useState(false);
@@ -102,6 +115,8 @@ export function ScenePreview() {
   return (
     <div
       className="structural-scene-preview"
+      data-chapter={chapterId}
+      data-suggested-mode={preset.mode}
       data-interactive={interactive}
       role="group"
       aria-label="Conceptual 3D model preview"
