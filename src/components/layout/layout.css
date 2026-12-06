@@ -112,7 +112,7 @@ html {
 
 .model-figure strong {
   font-weight: 400;
-  color: var(--foreground);
+  color: var(--copper);
 }
 
 .model-status {
@@ -122,7 +122,7 @@ html {
   font-family: var(--font-mono);
   font-size: 8px;
   text-transform: uppercase;
-  color: var(--primary);
+  color: var(--copper);
 }
 
 .model-status::before {
@@ -251,6 +251,7 @@ html {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    color: var(--copper);
   }
 
   .mobile-model-actions {
@@ -277,11 +278,12 @@ html {
 
   .mobile-model-actions button:hover {
     background: var(--accent);
-    border-color: var(--border);
+    border-color: var(--copper);
+    color: var(--copper);
   }
 
   .mobile-model-actions button:focus-visible {
-    outline: 2px solid var(--foreground);
+    outline: 2px solid var(--copper);
     outline-offset: -2px;
   }
 
