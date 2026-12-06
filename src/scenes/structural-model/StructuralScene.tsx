@@ -1,11 +1,52 @@
 import { Canvas } from "@react-three/fiber";
-import { Bounds } from "@react-three/drei";
+import { Bounds, Environment, Lightformer } from "@react-three/drei";
 
 import { Building, type BuildingMode } from "./geometry/Building";
 
 type StructuralSceneProps = {
   mode: BuildingMode;
 };
+
+function StudioEnvironment() {
+  return (
+    <Environment
+      background={false}
+      resolution={128}
+      frames={1}
+      environmentIntensity={0.65}
+    >
+      {/* Large studio softbox */}
+      <Lightformer
+        form="rect"
+        intensity={2.5}
+        color="#F1F1ED"
+        position={[-4, 5, 6]}
+        scale={[5, 3]}
+        target={[0, 0, 0]}
+      />
+
+      {/* Side reflection */}
+      <Lightformer
+        form="rect"
+        intensity={1.25}
+        color="#D8E3E8"
+        position={[5, 3, 4]}
+        scale={[2, 5]}
+        target={[0, 0, 0]}
+      />
+
+      {/* Overhead reflection */}
+      <Lightformer
+        form="rect"
+        intensity={1.7}
+        color="#F1F1ED"
+        position={[0, 7, -4]}
+        scale={[5, 2]}
+        target={[0, 0, 0]}
+      />
+    </Environment>
+  );
+}
 
 export default function StructuralScene({ mode }: StructuralSceneProps) {
   return (
@@ -35,13 +76,17 @@ export default function StructuralScene({ mode }: StructuralSceneProps) {
         </div>
       }
     >
-      <ambientLight intensity={0.5} />
+      <StudioEnvironment />
 
-      <hemisphereLight args={["#D8D9D2", "#35302B", 0.7]} />
+      {/* Ambient illumination */}
+      <ambientLight intensity={0.3} />
 
+      <hemisphereLight args={["#D8D9D2", "#35302B", 0.6]} />
+
+      {/* Primary studio light */}
       <directionalLight
         position={[-6, 10, 8]}
-        intensity={2.2}
+        intensity={1.75}
         color="#F1F1ED"
         castShadow
         shadow-mapSize={[1024, 1024]}
@@ -52,9 +97,10 @@ export default function StructuralScene({ mode }: StructuralSceneProps) {
         shadow-normalBias={0.02}
       />
 
+      {/* Fill light */}
       <directionalLight
         position={[7, 4, -5]}
-        intensity={0.65}
+        intensity={0.85}
         color="#D2D1CB"
       />
 

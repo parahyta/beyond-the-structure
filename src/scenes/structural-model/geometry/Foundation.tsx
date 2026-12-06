@@ -46,6 +46,7 @@ export function Foundation({
               position={[0, -PEDESTAL_HEIGHT / 2, 0]}
               size={[0.18, PEDESTAL_HEIGHT, 0.18]}
               color={concreteColor}
+              surface="concrete"
             />
 
             {/* Pile cap */}
@@ -53,6 +54,7 @@ export function Foundation({
               position={[0, -PEDESTAL_HEIGHT - CAP_HEIGHT / 2, 0]}
               size={[CAP_WIDTH, CAP_HEIGHT, CAP_DEPTH]}
               color={concreteColor}
+              surface="concrete"
             />
 
             {/* Foundation piles */}
@@ -91,6 +93,7 @@ export function Foundation({
               position={[(x + nextX) / 2, beamY, z]}
               size={[nextX - x - CAP_WIDTH, BEAM_HEIGHT, BEAM_WIDTH]}
               color={concreteColor}
+              surface="concrete"
             />
           );
         }),
@@ -109,6 +112,7 @@ export function Foundation({
               position={[x, beamY, (z + nextZ) / 2]}
               size={[BEAM_WIDTH, BEAM_HEIGHT, nextZ - z - CAP_DEPTH]}
               color={concreteColor}
+              surface="concrete"
             />
           );
         }),
