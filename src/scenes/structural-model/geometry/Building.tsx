@@ -3,11 +3,16 @@ import { Facade } from "./Facade";
 import { Frame } from "./Frame";
 import { Foundation } from "./Foundation";
 
+import { AssemblyPart } from "./AssemblyPart";
+
+import type { AssemblyStage, AssemblyFocus } from "./assemblyStages";
+
 const materials = {
   concrete: "#D2CFC4",
   steel: "#566169",
   glass: "#78929A",
   base: "#777C7B",
+  highlight: "#C6AA7E",
 };
 
 const SLAB_THICKNESS = 0.14;
@@ -21,7 +26,12 @@ type FloorProps = {
   height: number;
   columnsX: number[];
   columnsZ: number[];
-  mode: BuildingMode;
+  shown: boolean;
+  showFacade: boolean;
+  reducedMotion: boolean;
+  delay: number;
+  focus: AssemblyFocus;
+  isUpperLevel?: boolean;
 };
 
 function Floor({
@@ -31,22 +41,55 @@ function Floor({
   height,
   columnsX,
   columnsZ,
-  mode,
+  shown,
+  showFacade,
+  reducedMotion,
+  delay,
+  focus,
+  isUpperLevel = false,
 }: FloorProps) {
   const [x, , z] = position;
 
   return (
     <group position={position}>
-      <Frame
-        height={height}
-        columnsX={columnsX.map((value) => value - x)}
-        columnsZ={columnsZ.map((value) => value - z)}
-        corePosition={[-0.8 - x, -0.6 - z]}
-        steelColor={materials.steel}
-        concreteColor={materials.concrete}
-      />
+      {/* Structural frame */}
+      <AssemblyPart shown={shown} delay={delay} reducedMotion={reducedMotion}>
+        <Frame
+          height={height}
+          columnsX={columnsX.map((value) => value - x)}
+          columnsZ={columnsZ.map((value) => value - z)}
+          corePosition={[-0.8 - x, -0.6 - z]}
+          steelColor={focus === "frame" ? materials.highlight : materials.steel}
+          concreteColor={
+            focus === "core" ? materials.highlight : materials.concrete
+          }
+        />
+      </AssemblyPart>
 
-      {mode === "exterior" && (
+      {/* Concrete slab */}
+      <AssemblyPart
+        shown={shown}
+        delay={delay + 0.18}
+        reducedMotion={reducedMotion}
+      >
+        <Block
+          position={[0, height + SLAB_THICKNESS / 2, 0]}
+          size={[width, SLAB_THICKNESS, depth]}
+          color={
+            focus === "roof" && isUpperLevel
+              ? materials.highlight
+              : materials.concrete
+          }
+          surface="concrete"
+        />
+      </AssemblyPart>
+
+      {/* Exterior facade */}
+      <AssemblyPart
+        shown={shown && showFacade}
+        delay={delay + 0.3}
+        reducedMotion={reducedMotion}
+      >
         <Facade
           width={width}
           depth={depth}
@@ -57,15 +100,7 @@ function Floor({
           glassColor={materials.glass}
           steelColor={materials.steel}
         />
-      )}
-
-      {/* Upper concrete slab */}
-      <Block
-        position={[0, height + SLAB_THICKNESS / 2, 0]}
-        size={[width, SLAB_THICKNESS, depth]}
-        color={materials.concrete}
-        surface="concrete"
-      />
+      </AssemblyPart>
     </group>
   );
 }
@@ -85,34 +120,66 @@ const COLUMNS_Z = [-1.25, 0.85];
 
 type BuildingProps = {
   mode?: BuildingMode;
+  stage?: AssemblyStage;
+  reducedMotion?: boolean;
+  focus?: AssemblyFocus;
 };
 
-export function Building({ mode = "exterior" }: BuildingProps) {
+export function Building({
+  mode = "exterior",
+  stage = mode,
+  reducedMotion = false,
+  focus = "none",
+}: BuildingProps) {
+  const showFacade = stage === "exterior";
+
+  const showFoundation = stage !== "exterior";
+
+  const showGround = stage !== "foundation";
+
+  const showFirst =
+    stage === "two-levels" || stage === "structure" || stage === "exterior";
+
+  const showUpper = stage === "structure" || stage === "exterior";
+
   return (
     <group>
-      {/* Mode-dependent foundation */}
-      {mode === "structure" ? (
-        <Foundation
-          columnsX={LOWER_COLUMNS_X}
-          columnsZ={COLUMNS_Z}
-          concreteColor={materials.concrete}
-          baseColor={materials.base}
-        />
-      ) : (
+      {/* Fixed invisible framing envelope */}
+      <mesh visible={false} position={[0, 1.105, 0]}>
+        <boxGeometry args={[5.6, 4.67, 4.4]} />
+        <meshBasicMaterial />
+      </mesh>
+
+      {/* Exterior presentation platform */}
+      <group visible={!showFoundation}>
         <Block
           position={[0, -0.09, 0]}
           size={[5.6, 0.18, 4.4]}
           color={materials.base}
         />
-      )}
+      </group>
+
+      {/* Foundation assembly */}
+      <AssemblyPart shown={showFoundation} reducedMotion={reducedMotion}>
+        <Foundation
+          columnsX={LOWER_COLUMNS_X}
+          columnsZ={COLUMNS_Z}
+          concreteColor={
+            focus === "foundation" ? materials.highlight : materials.concrete
+          }
+          baseColor={materials.base}
+        />
+      </AssemblyPart>
 
       {/* Ground slab */}
-      <Block
-        position={[0, groundY / 2, 0]}
-        size={[4.4, groundY, 3.2]}
-        color={materials.concrete}
-        surface="concrete"
-      />
+      <AssemblyPart shown={showGround} reducedMotion={reducedMotion}>
+        <Block
+          position={[0, groundY / 2, 0]}
+          size={[4.4, groundY, 3.2]}
+          color={materials.concrete}
+          surface="concrete"
+        />
+      </AssemblyPart>
 
       {/* Ground level */}
       <Floor
@@ -122,7 +189,11 @@ export function Building({ mode = "exterior" }: BuildingProps) {
         height={groundHeight}
         columnsX={LOWER_COLUMNS_X}
         columnsZ={COLUMNS_Z}
-        mode={mode}
+        shown={showGround}
+        showFacade={showFacade}
+        reducedMotion={reducedMotion}
+        delay={0.1}
+        focus={focus}
       />
 
       {/* First level */}
@@ -133,7 +204,11 @@ export function Building({ mode = "exterior" }: BuildingProps) {
         height={firstHeight}
         columnsX={LOWER_COLUMNS_X}
         columnsZ={COLUMNS_Z}
-        mode={mode}
+        shown={showFirst}
+        showFacade={showFacade}
+        reducedMotion={reducedMotion}
+        delay={0.35}
+        focus={focus}
       />
 
       {/* Upper setback */}
@@ -144,7 +219,12 @@ export function Building({ mode = "exterior" }: BuildingProps) {
         height={0.96}
         columnsX={UPPER_COLUMNS_X}
         columnsZ={COLUMNS_Z}
-        mode={mode}
+        shown={showUpper}
+        showFacade={showFacade}
+        reducedMotion={reducedMotion}
+        delay={0.6}
+        focus={focus}
+        isUpperLevel
       />
     </group>
   );

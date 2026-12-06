@@ -11,6 +11,15 @@ import type { BuildingMode } from "./geometry/Building";
 
 import type { CameraAction, CameraCommand } from "./StructuralScene";
 
+import { resolveChapterId, type SceneChapter } from "./camera/chapterPresets";
+
+import {
+  storyStages,
+  storyFocuses,
+  type AssemblyStage,
+  type AssemblyFocus,
+} from "./geometry/assemblyStages";
+
 import "./scene.css";
 
 const StructuralScene = lazy(() => import("./StructuralScene"));
@@ -58,16 +67,36 @@ class SceneErrorBoundary extends Component<
   }
 }
 
-export function ScenePreview() {
-  const [mode, setMode] = useState<BuildingMode>("exterior");
+type ScenePreviewProps = {
+  chapter?: SceneChapter;
+};
+
+export function ScenePreview({ chapter }: ScenePreviewProps) {
+  const chapterId = resolveChapterId(chapter);
+
+  const storyStage = storyStages[chapterId];
+
+  const [manualStage, setManualStage] = useState<AssemblyStage | null>(null);
 
   const [interactive, setInteractive] = useState(false);
 
   const [command, setCommand] = useState<CameraCommand | null>(null);
 
+  const followingStory = manualStage === null;
+
+  const stage = manualStage ?? storyStage;
+
+  const focus: AssemblyFocus = followingStory
+    ? storyFocuses[chapterId]
+    : "none";
+
+  const mode: BuildingMode = stage === "exterior" ? "exterior" : "structure";
+
   const supportsWebGL = typeof WebGL2RenderingContext !== "undefined";
 
   function runCameraAction(action: CameraAction) {
+    setManualStage(stage);
+
     setCommand((current) => ({
       id: (current?.id ?? 0) + 1,
       action,
@@ -75,10 +104,27 @@ export function ScenePreview() {
   }
 
   function changeMode(nextMode: BuildingMode) {
-    if (nextMode === mode) return;
+    if (nextMode !== stage) {
+      setCommand(null);
+    }
 
+    setManualStage(nextMode);
+  }
+
+  function toggleInteraction() {
+    if (interactive) {
+      setInteractive(false);
+      return;
+    }
+
+    setManualStage(stage);
+    setInteractive(true);
+  }
+
+  function resumeStory() {
+    setInteractive(false);
     setCommand(null);
-    setMode(nextMode);
+    setManualStage(null);
   }
 
   function handleKeyboard(event: KeyboardEvent<HTMLDivElement>) {
@@ -102,6 +148,11 @@ export function ScenePreview() {
   return (
     <div
       className="structural-scene-preview"
+      data-chapter={chapterId}
+      data-stage={stage}
+      data-focus={focus}
+      data-suggested-mode={storyStage === "exterior" ? "exterior" : "structure"}
+      data-following-story={followingStory}
       data-interactive={interactive}
       role="group"
       aria-label="Conceptual 3D model preview"
@@ -121,6 +172,8 @@ export function ScenePreview() {
               mode={mode}
               interactive={interactive}
               command={command}
+              stage={stage}
+              focus={focus}
             />
 
             {/* Camera tools */}
@@ -192,14 +245,25 @@ export function ScenePreview() {
               </button>
             </div>
 
-            {/* Manual interaction */}
+            {/* Story and manual interaction */}
             <div className="scene-interaction-controls">
+              <button
+                type="button"
+                className="scene-follow-button"
+                disabled={followingStory}
+                onClick={resumeStory}
+              >
+                <span className="scene-follow-indicator" aria-hidden="true" />
+
+                {followingStory ? "Following Story" : "Follow Story"}
+              </button>
+
               <button
                 type="button"
                 className="scene-interaction-button"
                 aria-label="Explore 3D"
                 aria-pressed={interactive}
-                onClick={() => setInteractive((current) => !current)}
+                onClick={toggleInteraction}
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -222,7 +286,9 @@ export function ScenePreview() {
               <p className="scene-interaction-hint" aria-live="polite">
                 {interactive
                   ? "Drag to rotate · Scroll or pinch to zoom"
-                  : "Enable to interact"}
+                  : followingStory
+                    ? "Model follows the narrative"
+                    : "Manual view"}
               </p>
 
               {interactive && (

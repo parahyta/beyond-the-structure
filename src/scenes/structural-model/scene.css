@@ -276,3 +276,57 @@
     transition: none;
   }
 }
+
+/* Story synchronization controls */
+
+.scene-follow-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid #55595c;
+  background: #1a1c1f;
+  color: #d8d9d2;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.scene-follow-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #777c7b;
+}
+
+.scene-follow-button:disabled {
+  border-color: #718578;
+  color: #c4d2c7;
+  cursor: default;
+}
+
+.scene-follow-button:disabled .scene-follow-indicator {
+  background: #a9c8ae;
+  box-shadow: 0 0 8px rgb(169 200 174 / 35%);
+}
+
+.scene-follow-button:not(:disabled):hover {
+  background: #34373a;
+}
+
+.scene-follow-button:focus-visible {
+  outline: 2px solid #c18e63;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .scene-follow-button {
+    min-height: 32px;
+    padding: 6px 8px;
+    font-size: 9px;
+  }
+}

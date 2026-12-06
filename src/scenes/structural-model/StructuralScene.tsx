@@ -15,11 +15,13 @@ import {
   useBounds,
 } from "@react-three/drei";
 
-import { zoomCamera } from "./camera/zoomCamera";
-
 import { MathUtils, OrthographicCamera, Spherical, Vector3 } from "three";
 
+import { zoomCamera } from "./camera/zoomCamera";
+
 import { Building, type BuildingMode } from "./geometry/Building";
+
+import type { AssemblyStage, AssemblyFocus } from "./geometry/assemblyStages";
 
 export type CameraAction =
   | "zoom-in"
@@ -41,6 +43,8 @@ type StructuralSceneProps = {
   mode: BuildingMode;
   interactive: boolean;
   command: CameraCommand | null;
+  stage: AssemblyStage;
+  focus: AssemblyFocus;
 };
 
 const MIN_ZOOM = 5;
@@ -154,6 +158,7 @@ function CameraActions({
   useEffect(() => {
     const controls = controlsRef.current;
     const camera = controls?.object;
+
     if (
       !command ||
       command === lastCommand.current ||
@@ -241,6 +246,8 @@ export default function StructuralScene({
   mode,
   interactive,
   command,
+  stage,
+  focus,
 }: StructuralSceneProps) {
   const controlsRef = useRef<Controls>(null);
 
@@ -309,14 +316,18 @@ export default function StructuralScene({
       />
 
       <Bounds
-        key={mode}
         fit
         clip
         observe
         margin={1.35}
         maxDuration={reducedMotion ? 0.001 : 0.65}
       >
-        <Building mode={mode} />
+        <Building
+          mode={mode}
+          stage={stage}
+          reducedMotion={reducedMotion}
+          focus={focus}
+        />
 
         <CameraActions command={command} controlsRef={controlsRef} />
       </Bounds>

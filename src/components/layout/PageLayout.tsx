@@ -90,7 +90,7 @@ export function PageLayout({
             </div>
 
             <div id="studio-preview" className="model-placeholder">
-              <ScenePreview />
+              <ScenePreview chapter={chapter} />
             </div>
 
             <div className="model-footer">
