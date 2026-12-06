@@ -1,10 +1,30 @@
-import { Component, lazy, Suspense, useState, type ReactNode } from "react";
+import {
+  Component,
+  lazy,
+  Suspense,
+  useState,
+  type ReactNode,
+  type KeyboardEvent,
+} from "react";
 
 import type { BuildingMode } from "./geometry/Building";
+
+import type { CameraAction, CameraCommand } from "./StructuralScene";
 
 import "./scene.css";
 
 const StructuralScene = lazy(() => import("./StructuralScene"));
+
+const KEYBOARD_ACTIONS: Record<string, CameraAction | undefined> = {
+  ArrowLeft: "rotate-left",
+  ArrowRight: "rotate-right",
+  ArrowUp: "rotate-up",
+  ArrowDown: "rotate-down",
+  "+": "zoom-in",
+  "=": "zoom-in",
+  "-": "zoom-out",
+  Home: "reset",
+};
 
 function SceneFallback() {
   return (
@@ -41,13 +61,52 @@ class SceneErrorBoundary extends Component<
 export function ScenePreview() {
   const [mode, setMode] = useState<BuildingMode>("exterior");
 
+  const [interactive, setInteractive] = useState(false);
+
+  const [command, setCommand] = useState<CameraCommand | null>(null);
+
   const supportsWebGL = typeof WebGL2RenderingContext !== "undefined";
+
+  function runCameraAction(action: CameraAction) {
+    setCommand((current) => ({
+      id: (current?.id ?? 0) + 1,
+      action,
+    }));
+  }
+
+  function changeMode(nextMode: BuildingMode) {
+    if (nextMode === mode) return;
+
+    setCommand(null);
+    setMode(nextMode);
+  }
+
+  function handleKeyboard(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "Escape") {
+      setInteractive(false);
+      return;
+    }
+
+    if (!interactive || event.target !== event.currentTarget) {
+      return;
+    }
+
+    const action = KEYBOARD_ACTIONS[event.key];
+
+    if (action) {
+      event.preventDefault();
+      runCameraAction(action);
+    }
+  }
 
   return (
     <div
       className="structural-scene-preview"
+      data-interactive={interactive}
       role="group"
       aria-label="Conceptual 3D model preview"
+      tabIndex={supportsWebGL ? 0 : undefined}
+      onKeyDown={handleKeyboard}
     >
       {supportsWebGL ? (
         <SceneErrorBoundary>
@@ -58,8 +117,122 @@ export function ScenePreview() {
               </div>
             }
           >
-            <StructuralScene mode={mode} />
+            <StructuralScene
+              mode={mode}
+              interactive={interactive}
+              command={command}
+            />
 
+            {/* Camera tools */}
+            <div
+              className="scene-camera-tools"
+              role="group"
+              aria-label="Camera controls"
+            >
+              <button
+                type="button"
+                aria-label="Zoom out"
+                title="Zoom out"
+                onClick={() => runCameraAction("zoom-out")}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                aria-label="Zoom in"
+                title="Zoom in"
+                onClick={() => runCameraAction("zoom-in")}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  aria-hidden="true"
+                >
+                  <path d="M5 12h14M12 5v14" />
+                </svg>
+              </button>
+
+              <button
+                type="button"
+                aria-label="Reset camera view"
+                title="Reset camera view"
+                onClick={() => runCameraAction("reset")}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M3 4v6h6" />
+                  <path d="M3.8 10a8 8 0 1 1 .7 7" />
+                </svg>
+
+                <span>Reset</span>
+              </button>
+            </div>
+
+            {/* Manual interaction */}
+            <div className="scene-interaction-controls">
+              <button
+                type="button"
+                className="scene-interaction-button"
+                aria-label="Explore 3D"
+                aria-pressed={interactive}
+                onClick={() => setInteractive((current) => !current)}
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="15"
+                  height="15"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 7v5h-5M4 17v-5h5" />
+                  <path d="M5.6 8a7.5 7.5 0 0 1 12.3-2L20 9M4 15l2.1 3a7.5 7.5 0 0 0 12.3-2" />
+                </svg>
+
+                {interactive ? "Done" : "Explore 3D"}
+              </button>
+
+              <p className="scene-interaction-hint" aria-live="polite">
+                {interactive
+                  ? "Drag to rotate · Scroll or pinch to zoom"
+                  : "Enable to interact"}
+              </p>
+
+              {interactive && (
+                <p className="scene-interaction-hint">
+                  Focus preview for keyboard controls
+                </p>
+              )}
+            </div>
+
+            {/* Architectural views */}
             <div
               className="scene-mode-controls"
               role="group"
@@ -68,7 +241,7 @@ export function ScenePreview() {
               <button
                 type="button"
                 aria-pressed={mode === "exterior"}
-                onClick={() => setMode("exterior")}
+                onClick={() => changeMode("exterior")}
               >
                 <span>01</span>
                 Exterior
@@ -77,7 +250,7 @@ export function ScenePreview() {
               <button
                 type="button"
                 aria-pressed={mode === "structure"}
-                onClick={() => setMode("structure")}
+                onClick={() => changeMode("structure")}
               >
                 <span>02</span>
                 Structure
