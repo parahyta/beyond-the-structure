@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { sections, type SectionId } from "@/content/sections";
+import { ScenePreview } from "@/scenes/structural-model/ScenePreview";
 
 import "./layout.css";
 
@@ -89,12 +90,7 @@ export function PageLayout({
             </div>
 
             <div id="studio-preview" className="model-placeholder">
-              <p>Structural model</p>
-              <span>Implementation pending</span>
-
-              <span className="mobile-model-disclaimer">
-                Conceptual model — not to scale.
-              </span>
+              <ScenePreview />
             </div>
 
             <div className="model-footer">
