@@ -113,3 +113,166 @@
     transition: none;
   }
 }
+
+/* Camera interaction */
+
+.structural-scene-preview[data-interactive="false"] canvas {
+  touch-action: pan-y !important;
+  cursor: default;
+}
+
+.structural-scene-preview[data-interactive="true"] canvas {
+  touch-action: none !important;
+  cursor: grab;
+}
+
+.structural-scene-preview[data-interactive="true"] canvas:active {
+  cursor: grabbing;
+}
+
+.scene-interaction-controls {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.scene-interaction-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 8px 12px;
+  border: 1px solid #55595c;
+  background: #1a1c1f;
+  color: #d8d9d2;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.scene-interaction-button:hover {
+  background: #34373a;
+}
+
+.scene-interaction-button[aria-pressed="true"] {
+  border-color: #d2cfc4;
+  background: #d2cfc4;
+  color: #1e2124;
+}
+
+.scene-interaction-button:focus-visible {
+  outline: 2px solid #c18e63;
+  outline-offset: 3px;
+}
+
+.scene-interaction-hint {
+  margin: 0;
+  color: #a5a6a1;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 9px;
+  text-align: right;
+}
+
+@media (max-width: 760px) {
+  .scene-interaction-controls {
+    top: 6px;
+    right: 8px;
+  }
+
+  .scene-interaction-button {
+    min-height: 32px;
+    padding: 6px 8px;
+    font-size: 9px;
+  }
+
+  .scene-interaction-hint {
+    display: none;
+  }
+}
+
+/* Camera tools */
+
+.scene-camera-tools {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 3;
+  display: flex;
+  border: 1px solid #55595c;
+  background: #1a1c1f;
+}
+
+.scene-camera-tools button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 8px 10px;
+  border: 0;
+  background: transparent;
+  color: #d8d9d2;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.scene-camera-tools button + button {
+  border-left: 1px solid #55595c;
+}
+
+.scene-camera-tools button:hover {
+  background: #34373a;
+  color: #f1f1ed;
+}
+
+.scene-camera-tools button:active {
+  background: #d2cfc4;
+  color: #1e2124;
+}
+
+.scene-camera-tools button:focus-visible,
+.structural-scene-preview:focus-visible {
+  outline: 2px solid #c18e63;
+  outline-offset: -3px;
+}
+
+@media (max-width: 760px) {
+  .scene-camera-tools {
+    top: 6px;
+    left: 8px;
+  }
+
+  .scene-camera-tools button {
+    min-width: 32px;
+    min-height: 32px;
+    padding: 6px 8px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 360px) {
+  .scene-camera-tools button span {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-camera-tools button {
+    transition: none;
+  }
+}
