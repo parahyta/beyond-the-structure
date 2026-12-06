@@ -13,6 +13,8 @@ import { education } from "@/content/education";
 import { professionalSummary } from "@/content/summary";
 import { experiences } from "@/content/experience";
 import { ExperienceSection } from "@/features/professional/ExperienceSection";
+import { achievements } from "@/content/achievements";
+import { certifications } from "@/content/certifications";
 
 afterEach(cleanup);
 
@@ -207,5 +209,69 @@ describe("App", () => {
         name: second.title,
       }),
     ).toHaveClass("current");
+  });
+  it("renders all achievements and publication links", () => {
+    render(<App />);
+
+    const section = screen.getByRole("region", {
+      name: /Research &/,
+    });
+
+    expect(within(section).getAllByRole("article")).toHaveLength(
+      achievements.length,
+    );
+
+    for (const item of achievements) {
+      const entry = within(section).getByRole("article", {
+        name: item.title,
+      });
+
+      expect(entry).toHaveTextContent(item.period);
+      expect(entry).toHaveTextContent(item.subtitle);
+
+      if ("description" in item) {
+        expect(entry).toHaveTextContent(item.description);
+      }
+
+      if ("doi" in item) {
+        const link = within(entry).getByRole("link", {
+          name: `DOI: ${item.doi}`,
+        });
+
+        expect(link).toHaveAttribute("href", `https://doi.org/${item.doi}`);
+
+        expect(link).toHaveAttribute("target", "_blank");
+
+        expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      }
+    }
+  });
+
+  it("renders all professional certifications", () => {
+    render(<App />);
+
+    const section = screen.getByRole("region", {
+      name: /credentials\./,
+    });
+
+    expect(within(section).getAllByRole("article")).toHaveLength(
+      certifications.length,
+    );
+
+    for (const item of certifications) {
+      const entry = within(section).getByRole("article", {
+        name: item.title,
+      });
+
+      expect(entry).toHaveTextContent(item.year);
+
+      if ("issuer" in item) {
+        expect(entry).toHaveTextContent(item.issuer);
+      }
+
+      if ("registration" in item) {
+        expect(entry).toHaveTextContent(`Reg No: ${item.registration}`);
+      }
+    }
   });
 });

@@ -7,6 +7,7 @@ export const certifications = [
       "Certificate of Competency in Construction Services – Associate Expert in Geotechnics (Fresh Graduate) - Level 7",
     year: "2025",
     issuer: "Issued by Indonesia Professional Certification Authority (BNSP)",
+    registration: "Pending public display approval",
   },
   {
     id: "tevocs",

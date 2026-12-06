@@ -8,6 +8,7 @@ export const achievements = [
     subtitle: "The 3rd WUICACE, Universitas Warmadewa",
     description:
       'Published a scientific paper in IOP Conference Series: Earth and Environmental Science (DOI:10.1088/1755-1315/1589/1/012038) titled "Investigation of soil behavior around modular interlocking retaining wall systems using particle image velocimetry under static loading" (Presented at the 3rd WUICACE, Universitas Warmadewa).',
+    doi: "10.1088/1755-1315/1589/1/012038",
   },
   {
     id: "science-2024",

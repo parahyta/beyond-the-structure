@@ -6,6 +6,8 @@ import { Hero } from "@/features/hero/Hero";
 import { SummarySection } from "@/features/professional/SummarySection";
 import { EducationSection } from "@/features/professional/EducationSection";
 import { ExperienceSection } from "@/features/professional/ExperienceSection";
+import { AchievementsSection } from "@/features/professional/AchievementsSection";
+import { CertificationsSection } from "@/features/professional/CertificationsSection";
 
 export function App() {
   const { chapter, activeExperienceId } = useChapter();
@@ -55,6 +57,11 @@ export function App() {
                 />
               );
 
+            case "achievements":
+              return <AchievementsSection key={section.id} />;
+
+            case "certifications":
+              return <CertificationsSection key={section.id} />;
             default:
               return (
                 <section

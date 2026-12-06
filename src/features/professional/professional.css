@@ -189,3 +189,103 @@
     font-size: 12px;
   }
 }
+
+/* Achievements */
+
+.award-entry {
+  border-top: 1px solid var(--border);
+  padding: 24px 0;
+}
+
+.award-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--muted-foreground);
+  margin-bottom: 14px;
+}
+
+.award-entry h3 {
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+.award-subtitle {
+  font-size: 12px;
+  margin-top: 10px;
+  color: var(--primary);
+}
+
+.award-description {
+  font-size: 12px;
+  line-height: 1.9;
+  margin-top: 16px;
+  color: var(--muted-foreground);
+}
+
+.doi-link {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  max-width: 100%;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--primary);
+  color: var(--primary);
+  padding: 8px 0;
+  margin-top: 12px;
+  overflow-wrap: anywhere;
+}
+
+.doi-link span {
+  min-width: 0;
+}
+
+.doi-link svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+/* Certifications */
+
+.certificate {
+  display: grid;
+  grid-template-columns: 25px minmax(0, 1fr) 40px;
+  gap: 13px;
+  padding: 26px 0;
+  border-top: 1px solid var(--border);
+}
+
+.certificate > svg {
+  width: 18px;
+  height: 18px;
+  color: var(--primary);
+  stroke-width: 1.3;
+}
+
+.certificate h3 {
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.certificate p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--muted-foreground);
+  margin-top: 12px;
+}
+
+.certificate-year {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding-top: 4px;
+}
+
+.certificate .private-note {
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
