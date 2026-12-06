@@ -58,7 +58,7 @@ export default function StructuralScene({ mode }: StructuralSceneProps) {
         color="#D2D1CB"
       />
 
-      <Bounds fit clip observe margin={1.35}>
+      <Bounds key={mode} fit clip observe margin={1.35}>
         <Building mode={mode} />
       </Bounds>
     </Canvas>

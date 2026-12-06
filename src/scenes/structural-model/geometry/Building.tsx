@@ -1,6 +1,7 @@
 import { Block, type Vector } from "./Block";
 import { Facade } from "./Facade";
 import { Frame } from "./Frame";
+import { Foundation } from "./Foundation";
 
 const materials = {
   concrete: "#D2CFC4",
@@ -88,12 +89,21 @@ type BuildingProps = {
 export function Building({ mode = "exterior" }: BuildingProps) {
   return (
     <group>
-      {/* Presentation platform */}
-      <Block
-        position={[0, -0.09, 0]}
-        size={[5.6, 0.18, 4.4]}
-        color={materials.base}
-      />
+      {/* Mode-dependent foundation */}
+      {mode === "structure" ? (
+        <Foundation
+          columnsX={LOWER_COLUMNS_X}
+          columnsZ={COLUMNS_Z}
+          concreteColor={materials.concrete}
+          baseColor={materials.base}
+        />
+      ) : (
+        <Block
+          position={[0, -0.09, 0]}
+          size={[5.6, 0.18, 4.4]}
+          color={materials.base}
+        />
+      )}
 
       {/* Ground slab */}
       <Block
