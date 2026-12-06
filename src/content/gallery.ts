@@ -19,7 +19,49 @@ export type GalleryItem = {
   approved: boolean;
 };
 
-export const galleryItems: readonly GalleryItem[] = [
+const categoryFolders = [
+  {
+    folder: "professional-work",
+    category: "Professional work",
+  },
+  {
+    folder: "laboratory",
+    category: "Laboratory",
+  },
+  {
+    folder: "university",
+    category: "University",
+  },
+  {
+    folder: "presentations",
+    category: "Presentations",
+  },
+] as const;
+
+const photoUrls = import.meta.glob<string>(
+  "/src/assets/gallery/*/*.{jpg,jpeg,png,webp,avif,JPG,JPEG,PNG,WEBP,AVIF}",
+  {
+    eager: true,
+    query: "?url",
+    import: "default",
+  },
+);
+
+const photos: GalleryItem[] = categoryFolders.flatMap(({ folder, category }) =>
+  Object.entries(photoUrls)
+    .filter(([path]) => path.startsWith(`/src/assets/gallery/${folder}/`))
+    .sort(([a], [b]) => a.localeCompare(b, undefined, { numeric: true }))
+    .map(([path, imageUrl], index) => ({
+      id: path,
+      category,
+      caption: `${category} ${String(index + 1).padStart(2, "0")}`,
+      alt: `${category} photograph ${index + 1}`,
+      imageUrl,
+      approved: true,
+    })),
+);
+
+const gallerySlots: readonly GalleryItem[] = [
   {
     id: "slot-1",
     category: "Professional work",
@@ -49,6 +91,9 @@ export const galleryItems: readonly GalleryItem[] = [
     approved: false,
   },
 ];
+
+export const galleryItems: readonly GalleryItem[] =
+  photos.length > 0 ? photos : gallerySlots;
 
 export function publicGallery(
   items: readonly GalleryItem[],
