@@ -126,17 +126,16 @@ describe("App", () => {
       }),
     ).toHaveAttribute("href", "#experience");
   });
-
-  it("provides an accessible portrait placeholder", () => {
+  it("renders an accessible profile portrait", () => {
     render(<App />);
 
-    expect(
-      screen.getByRole("img", {
-        name: "Portrait placeholder, authentic photograph pending",
-      }),
-    ).toBeInTheDocument();
-  });
+    const portrait = screen.getByRole("img", {
+      name: `Portrait of ${profile.nameLines.join(" ")}`,
+    });
 
+    expect(portrait).toBeInTheDocument();
+    expect(portrait).toHaveAttribute("src");
+  });
   it("renders the complete professional summary", () => {
     render(<App />);
 
