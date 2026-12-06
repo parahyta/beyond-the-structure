@@ -7,8 +7,27 @@ export function useChapter() {
   useEffect(() => {
     let frameId: number | undefined;
 
+    const studio = document.querySelector(".model-column");
+    const header = document.querySelector(".site-header");
+
     function update() {
-      const threshold = window.innerHeight * 0.36;
+      let threshold = window.innerHeight * 0.36;
+
+      if (window.innerWidth <= 760 && studio && header) {
+        const studioRect = studio.getBoundingClientRect();
+        const headerRect = header.getBoundingClientRect();
+
+        const studioIsPinned =
+          studioRect.top <= headerRect.bottom + 12 &&
+          studioRect.bottom > headerRect.bottom;
+
+        if (studioIsPinned) {
+          threshold = Math.max(
+            threshold,
+            Math.min(window.innerHeight - 1, studioRect.bottom + 16),
+          );
+        }
+      }
 
       let current: SectionId = "hero";
 
@@ -45,12 +64,23 @@ export function useChapter() {
     window.addEventListener("resize", scheduleUpdate);
     window.addEventListener("hashchange", scheduleUpdate);
 
+    const observer =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(scheduleUpdate)
+        : undefined;
+
+    if (studio) {
+      observer?.observe(studio);
+    }
+
     update();
 
     return () => {
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
       window.removeEventListener("hashchange", scheduleUpdate);
+
+      observer?.disconnect();
 
       if (frameId !== undefined) {
         window.cancelAnimationFrame(frameId);
