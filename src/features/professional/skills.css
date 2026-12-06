@@ -1,0 +1,42 @@
+/* Languages */
+
+.languages {
+  margin-bottom: 36px;
+}
+
+.languages p {
+  font-size: 12px;
+  border-bottom: 1px solid var(--border);
+  padding: 16px 0;
+}
+
+/* Technical skills */
+
+.skill-group {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 18px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.skill-group h3 {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.skill-group p {
+  font-size: 11px;
+  line-height: 1.9;
+  color: var(--muted-foreground);
+  overflow-wrap: anywhere;
+}
+
+/* Tablet and mobile */
+
+@media (max-width: 1100px) {
+  .skill-group {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+}
