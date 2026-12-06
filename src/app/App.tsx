@@ -8,6 +8,7 @@ import { EducationSection } from "@/features/professional/EducationSection";
 import { ExperienceSection } from "@/features/professional/ExperienceSection";
 import { AchievementsSection } from "@/features/professional/AchievementsSection";
 import { CertificationsSection } from "@/features/professional/CertificationsSection";
+import { SkillsSection } from "@/features/professional/SkillsSection";
 
 export function App() {
   const { chapter, activeExperienceId } = useChapter();
@@ -62,17 +63,8 @@ export function App() {
 
             case "certifications":
               return <CertificationsSection key={section.id} />;
-            default:
-              return (
-                <section
-                  key={section.id}
-                  id={section.id}
-                  tabIndex={-1}
-                  className="content-section layout-placeholder"
-                >
-                  <h2>{section.label}</h2>
-                </section>
-              );
+            case "skills":
+              return <SkillsSection key={section.id} />;
           }
         })}
       </PageLayout>

@@ -15,6 +15,7 @@ import { experiences } from "@/content/experience";
 import { ExperienceSection } from "@/features/professional/ExperienceSection";
 import { achievements } from "@/content/achievements";
 import { certifications } from "@/content/certifications";
+import { languages, skillGroups } from "@/content/skills";
 
 afterEach(cleanup);
 
@@ -272,6 +273,49 @@ describe("App", () => {
       if ("registration" in item) {
         expect(entry).toHaveTextContent(`Reg No: ${item.registration}`);
       }
+    }
+  });
+  it("renders all language proficiency records", () => {
+    render(<App />);
+
+    const section = screen.getByRole("region", {
+      name: /The technical/,
+    });
+
+    for (const language of languages) {
+      expect(
+        within(section).getByText(
+          `${language.name} (${language.proficiency})`,
+          { exact: true },
+        ),
+      ).toBeInTheDocument();
+    }
+  });
+
+  it("renders all technical skill groups and their items", () => {
+    render(<App />);
+
+    const section = screen.getByRole("region", {
+      name: /The technical/,
+    });
+
+    expect(
+      within(section).getAllByRole("heading", {
+        level: 3,
+      }),
+    ).toHaveLength(skillGroups.length);
+
+    for (const group of skillGroups) {
+      expect(
+        within(section).getByRole("heading", {
+          name: group.category,
+          level: 3,
+        }),
+      ).toBeInTheDocument();
+
+      expect(
+        within(section).getByText(group.items.join(" · "), { exact: true }),
+      ).toBeInTheDocument();
     }
   });
 });
