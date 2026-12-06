@@ -1,4 +1,5 @@
 import { profile } from "@/content/profile";
+import portraitUrl from "@/assets/profile/portrait.jpeg";
 
 import "./hero.css";
 
@@ -82,31 +83,16 @@ export function Hero() {
         </div>
 
         <div className="hero-personal">
-          <div
-            className="portrait-slot"
-            role="img"
-            aria-label="Portrait placeholder, authentic photograph pending"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="8" r="5" />
-              <path d="M20 21a8 8 0 0 0-16 0" />
-            </svg>
-
-            <span>Portrait slot</span>
+          <div className="portrait-slot">
+            <img
+              src={portraitUrl}
+              alt={`Portrait of ${fullName}`}
+              decoding="async"
+            />
           </div>
 
           <p className="personal-label">
-            <strong>{fullName}</strong>
-            Authentic portrait pending
-            <br />
-            {profile.location}
+            <strong>{fullName}</strong> {profile.location}
           </p>
         </div>
       </div>

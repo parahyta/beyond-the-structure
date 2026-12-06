@@ -1,8 +1,13 @@
 import { useEffect, useState } from "react";
+
 import { sections, type SectionId } from "@/content/sections";
+import { experiences, type ExperienceId } from "@/content/experience";
 
 export function useChapter() {
   const [chapter, setChapter] = useState<SectionId>("hero");
+
+  const [activeExperienceId, setActiveExperienceId] =
+    useState<ExperienceId | null>(null);
 
   useEffect(() => {
     let frameId: number | undefined;
@@ -47,6 +52,22 @@ export function useChapter() {
       }
 
       setChapter(current);
+
+      let currentExperience: ExperienceId | null = null;
+
+      if (current === "experience") {
+        currentExperience = experiences[0]?.id ?? null;
+
+        for (const experience of experiences) {
+          const element = document.getElementById(experience.id);
+
+          if (element && element.getBoundingClientRect().top <= threshold) {
+            currentExperience = experience.id;
+          }
+        }
+      }
+
+      setActiveExperienceId(currentExperience);
     }
 
     function scheduleUpdate() {
@@ -61,6 +82,7 @@ export function useChapter() {
     window.addEventListener("scroll", scheduleUpdate, {
       passive: true,
     });
+
     window.addEventListener("resize", scheduleUpdate);
     window.addEventListener("hashchange", scheduleUpdate);
 
@@ -88,5 +110,5 @@ export function useChapter() {
     };
   }, []);
 
-  return chapter;
+  return { chapter, activeExperienceId };
 }

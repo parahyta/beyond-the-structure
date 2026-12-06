@@ -21,6 +21,7 @@ export type Achievement = {
   period: string;
   subtitle: string;
   description?: string;
+  doi?: string;
 };
 
 export type Certification = {
@@ -28,6 +29,7 @@ export type Certification = {
   title: string;
   year: string;
   issuer?: string;
+  registration?: string;
 };
 
 export type Language = {
