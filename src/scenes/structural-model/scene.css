@@ -37,3 +37,79 @@
   opacity: 0.6;
   font-size: 10px;
 }
+
+/* Architectural view controls */
+
+.scene-mode-controls {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  z-index: 2;
+  transform: translateX(-50%);
+  display: flex;
+  width: max-content;
+  max-width: calc(100% - 24px);
+  border: 1px solid #55595c;
+  background: #1a1c1f;
+}
+
+.scene-mode-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 10px 16px;
+  border: 0;
+  background: transparent;
+  color: #a5a6a1;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.scene-mode-controls button + button {
+  border-left: 1px solid #55595c;
+}
+
+.scene-mode-controls button span {
+  opacity: 0.6;
+}
+
+.scene-mode-controls button:hover {
+  color: #f1f1ed;
+  background: #34373a;
+}
+
+.scene-mode-controls button[aria-pressed="true"] {
+  background: #d2cfc4;
+  color: #1e2124;
+}
+
+.scene-mode-controls button:focus-visible {
+  outline: 2px solid #c18e63;
+  outline-offset: -3px;
+}
+
+@media (max-width: 760px) {
+  .scene-mode-controls {
+    bottom: 6px;
+  }
+
+  .scene-mode-controls button {
+    min-height: 32px;
+    padding: 6px 12px;
+    font-size: 9px;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-mode-controls button {
+    transition: none;
+  }
+}

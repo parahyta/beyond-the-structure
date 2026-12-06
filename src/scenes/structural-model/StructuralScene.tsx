@@ -1,9 +1,13 @@
 import { Canvas } from "@react-three/fiber";
 import { Bounds } from "@react-three/drei";
 
-import { Building } from "./geometry/Building";
+import { Building, type BuildingMode } from "./geometry/Building";
 
-export default function StructuralScene() {
+type StructuralSceneProps = {
+  mode: BuildingMode;
+};
+
+export default function StructuralScene({ mode }: StructuralSceneProps) {
   return (
     <Canvas
       orthographic
@@ -55,7 +59,7 @@ export default function StructuralScene() {
       />
 
       <Bounds fit clip observe margin={1.35}>
-        <Building />
+        <Building mode={mode} />
       </Bounds>
     </Canvas>
   );

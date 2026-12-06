@@ -1,4 +1,6 @@
-type Vector = [number, number, number];
+import { Block, type Vector } from "./Block";
+import { Facade } from "./Facade";
+import { Frame } from "./Frame";
 
 const materials = {
   concrete: "#D2CFC4",
@@ -9,42 +11,16 @@ const materials = {
 
 const SLAB_THICKNESS = 0.14;
 
-type BlockProps = {
-  position: Vector;
-  size: Vector;
-  color: string;
-  roughness?: number;
-  metalness?: number;
-};
-
-function Block({
-  position,
-  size,
-  color,
-  roughness = 0.8,
-  metalness = 0,
-}: BlockProps) {
-  return (
-    <mesh position={position} castShadow receiveShadow>
-      <boxGeometry args={size} />
-
-      <meshStandardMaterial
-        color={color}
-        roughness={roughness}
-        metalness={metalness}
-      />
-    </mesh>
-  );
-}
+export type BuildingMode = "exterior" | "structure";
 
 type FloorProps = {
   position: Vector;
   width: number;
   depth: number;
   height: number;
-  inset: number;
-  frontBays: number;
-  sideBays: number;
+  columnsX: number[];
+  columnsZ: number[];
+  mode: BuildingMode;
 };
 
 function Floor({
@@ -52,61 +28,37 @@ function Floor({
   width,
   depth,
   height,
-  inset,
-  frontBays,
-  sideBays,
+  columnsX,
+  columnsZ,
+  mode,
 }: FloorProps) {
-  const glassWidth = width - inset * 2;
-  const glassDepth = depth - inset * 2;
+  const [x, , z] = position;
 
   return (
     <group position={position}>
-      {/* Recessed facade */}
-      <Block
-        position={[0, height / 2, 0]}
-        size={[glassWidth, height, glassDepth]}
-        color={materials.glass}
-        roughness={0.3}
-        metalness={0.15}
+      <Frame
+        height={height}
+        columnsX={columnsX.map((value) => value - x)}
+        columnsZ={columnsZ.map((value) => value - z)}
+        corePosition={[-0.8 - x, -0.6 - z]}
+        steelColor={materials.steel}
+        concreteColor={materials.concrete}
       />
 
-      {/* Front and rear facade divisions */}
-      {[-1, 1].map((side) =>
-        Array.from({ length: frontBays - 1 }, (_, index) => (
-          <Block
-            key={`front-${side}-${index}`}
-            position={[
-              glassWidth * ((index + 1) / frontBays - 0.5),
-              height / 2,
-              side * (glassDepth / 2 + 0.015),
-            ]}
-            size={[0.045, height, 0.045]}
-            color={materials.steel}
-            roughness={0.45}
-            metalness={0.3}
-          />
-        )),
+      {mode === "exterior" && (
+        <Facade
+          width={width}
+          depth={depth}
+          height={height}
+          inset={0.08}
+          frontBays={4}
+          sideBays={3}
+          glassColor={materials.glass}
+          steelColor={materials.steel}
+        />
       )}
 
-      {/* Side facade divisions */}
-      {[-1, 1].map((side) =>
-        Array.from({ length: sideBays - 1 }, (_, index) => (
-          <Block
-            key={`side-${side}-${index}`}
-            position={[
-              side * (glassWidth / 2 + 0.015),
-              height / 2,
-              glassDepth * ((index + 1) / sideBays - 0.5),
-            ]}
-            size={[0.045, height, 0.045]}
-            color={materials.steel}
-            roughness={0.45}
-            metalness={0.3}
-          />
-        )),
-      )}
-
-      {/* Upper slab */}
+      {/* Upper concrete slab */}
       <Block
         position={[0, height + SLAB_THICKNESS / 2, 0]}
         size={[width, SLAB_THICKNESS, depth]}
@@ -125,7 +77,15 @@ const firstHeight = 0.96;
 
 const terraceY = firstY + firstHeight + SLAB_THICKNESS;
 
-export function Building() {
+const LOWER_COLUMNS_X = [-1.8, -0.45, 0.9, 1.8];
+const UPPER_COLUMNS_X = [-1.8, -0.45, 0.9];
+const COLUMNS_Z = [-1.25, 0.85];
+
+type BuildingProps = {
+  mode?: BuildingMode;
+};
+
+export function Building({ mode = "exterior" }: BuildingProps) {
   return (
     <group>
       {/* Presentation platform */}
@@ -148,9 +108,9 @@ export function Building() {
         width={4.4}
         depth={3.2}
         height={groundHeight}
-        inset={0.08}
-        frontBays={4}
-        sideBays={3}
+        columnsX={LOWER_COLUMNS_X}
+        columnsZ={COLUMNS_Z}
+        mode={mode}
       />
 
       {/* First level */}
@@ -159,9 +119,9 @@ export function Building() {
         width={4.4}
         depth={3.2}
         height={firstHeight}
-        inset={0.08}
-        frontBays={4}
-        sideBays={3}
+        columnsX={LOWER_COLUMNS_X}
+        columnsZ={COLUMNS_Z}
+        mode={mode}
       />
 
       {/* Upper setback */}
@@ -170,9 +130,9 @@ export function Building() {
         width={3.2}
         depth={2.6}
         height={0.96}
-        inset={0.08}
-        frontBays={4}
-        sideBays={3}
+        columnsX={UPPER_COLUMNS_X}
+        columnsZ={COLUMNS_Z}
+        mode={mode}
       />
     </group>
   );

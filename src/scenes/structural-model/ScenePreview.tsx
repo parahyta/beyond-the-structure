@@ -1,4 +1,6 @@
-import { Component, lazy, Suspense, type ReactNode } from "react";
+import { Component, lazy, Suspense, useState, type ReactNode } from "react";
+
+import type { BuildingMode } from "./geometry/Building";
 
 import "./scene.css";
 
@@ -37,6 +39,8 @@ class SceneErrorBoundary extends Component<
 }
 
 export function ScenePreview() {
+  const [mode, setMode] = useState<BuildingMode>("exterior");
+
   const supportsWebGL = typeof WebGL2RenderingContext !== "undefined";
 
   return (
@@ -54,7 +58,31 @@ export function ScenePreview() {
               </div>
             }
           >
-            <StructuralScene />
+            <StructuralScene mode={mode} />
+
+            <div
+              className="scene-mode-controls"
+              role="group"
+              aria-label="Model view"
+            >
+              <button
+                type="button"
+                aria-pressed={mode === "exterior"}
+                onClick={() => setMode("exterior")}
+              >
+                <span>01</span>
+                Exterior
+              </button>
+
+              <button
+                type="button"
+                aria-pressed={mode === "structure"}
+                onClick={() => setMode("structure")}
+              >
+                <span>02</span>
+                Structure
+              </button>
+            </div>
           </Suspense>
         </SceneErrorBoundary>
       ) : (
