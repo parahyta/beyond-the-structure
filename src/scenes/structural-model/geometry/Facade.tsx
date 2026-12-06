@@ -65,8 +65,8 @@ export function Facade({
             ]}
             size={[PANEL_THICKNESS, height, sideBayWidth]}
             color={glassColor}
-            roughness={0.3}
-            metalness={0.15}
+            roughness={0.18}
+            metalness={0.35}
           />
         )),
       )}

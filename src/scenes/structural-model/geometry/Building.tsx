@@ -64,6 +64,7 @@ function Floor({
         position={[0, height + SLAB_THICKNESS / 2, 0]}
         size={[width, SLAB_THICKNESS, depth]}
         color={materials.concrete}
+        surface="concrete"
       />
     </group>
   );
@@ -110,6 +111,7 @@ export function Building({ mode = "exterior" }: BuildingProps) {
         position={[0, groundY / 2, 0]}
         size={[4.4, groundY, 3.2]}
         color={materials.concrete}
+        surface="concrete"
       />
 
       {/* Ground level */}

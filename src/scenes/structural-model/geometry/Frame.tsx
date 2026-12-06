@@ -70,6 +70,7 @@ export function Frame({
         position={[corePosition[0], height / 2, corePosition[1]]}
         size={[0.65, height, 0.65]}
         color={concreteColor}
+        surface="concrete"
       />
     </group>
   );
