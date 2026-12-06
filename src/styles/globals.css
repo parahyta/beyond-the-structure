@@ -21,7 +21,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--foreground);
+    outline: 2px solid var(--copper);
     outline-offset: 2px;
   }
 

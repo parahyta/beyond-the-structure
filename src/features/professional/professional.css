@@ -41,7 +41,7 @@
 .education-period {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: var(--primary);
+  color: var(--copper);
   margin-bottom: 22px;
 }
 
@@ -91,6 +91,10 @@
 
 .experience-entry.current::before {
   background: var(--copper);
+}
+
+.experience-entry.current {
+  border-left-color: var(--copper);
 }
 
 .experience-entry + .experience-entry {
@@ -233,8 +237,8 @@
   font-family: var(--font-mono);
   font-size: 9px;
   text-decoration: none;
-  border-bottom: 1px solid var(--primary);
-  color: var(--primary);
+  border-bottom: 1px solid var(--copper);
+  color: var(--copper);
   padding: 8px 0;
   margin-top: 12px;
   overflow-wrap: anywhere;
@@ -263,7 +267,7 @@
 .certificate > svg {
   width: 18px;
   height: 18px;
-  color: var(--primary);
+  color: var(--copper);
   stroke-width: 1.3;
 }
 

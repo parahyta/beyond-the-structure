@@ -9,11 +9,11 @@
 }
 
 .contact-section .section-kicker span {
-  color: #c18e63;
+  color: var(--copper-bright);
 }
 
 .contact-section :focus-visible {
-  outline-color: var(--background);
+  outline-color: var(--copper-bright);
 }
 
 .contact-heading {
@@ -34,7 +34,7 @@
   width: 82px;
   height: 82px;
   stroke-width: 1;
-  color: var(--copper);
+  color: var(--copper-bright);
   flex-shrink: 0;
 }
 
@@ -62,6 +62,7 @@
 .contact-label svg {
   width: 14px;
   height: 14px;
+  color: var(--copper-bright);
 }
 
 .contact-item p {
@@ -71,7 +72,7 @@
 
 .contact-item a {
   font-size: 13px;
-  color: inherit;
+  color: var(--copper-bright);
   overflow-wrap: anywhere;
 }
 
@@ -81,10 +82,10 @@
   gap: 10px;
   padding: 12px 24px;
   margin-bottom: 28px;
-  border: 1px solid var(--secondary);
+  border: 1px solid var(--copper-bright);
   font-family: var(--font-mono);
   font-size: 10px;
-  color: inherit;
+  color: var(--copper-bright);
   text-decoration: none;
 }
 
@@ -148,4 +149,13 @@
   .site-footer {
     font-size: 8px;
   }
+}
+
+.contact-download:hover {
+  background: var(--copper-bright);
+  color: var(--foreground);
+}
+
+.site-footer a:hover {
+  color: var(--copper-bright);
 }
