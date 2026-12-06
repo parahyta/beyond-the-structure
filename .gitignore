@@ -1,0 +1,26 @@
+# Dependencies and build artifacts
+node_modules/
+dist/
+coverage/
+.vite/
+.vercel/
+*.tsbuildinfo
+
+# Local environment
+.env
+.env.*
+!.env.example
+*.local
+*.log
+
+# Private reference material
+private/
+private-research/
+reference/
+*.zip
+
+# OS / editors
+.DS_Store
+__MACOSX/
+.idea/
+.vscode/
