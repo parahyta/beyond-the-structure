@@ -16,6 +16,9 @@ import { ExperienceSection } from "@/features/professional/ExperienceSection";
 import { achievements } from "@/content/achievements";
 import { certifications } from "@/content/certifications";
 import { languages, skillGroups } from "@/content/skills";
+import { contact } from "@/content/contact";
+import { galleryItems } from "@/content/gallery";
+import { GallerySection } from "@/features/gallery/GallerySection";
 
 afterEach(cleanup);
 
@@ -317,5 +320,111 @@ describe("App", () => {
         within(section).getByText(group.items.join(" · "), { exact: true }),
       ).toBeInTheDocument();
     }
+  });
+  it("renders Gallery and Contact sections", () => {
+    render(<App />);
+
+    expect(
+      screen.getByRole("region", {
+        name: /Field notes/,
+      }),
+    ).toBeInTheDocument();
+
+    expect(
+      screen.getByRole("region", {
+        name: /Beyond the structure\./i,
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it("renders documentation slots in development mode", () => {
+    render(<GallerySection showSlots />);
+
+    for (const item of galleryItems) {
+      expect(
+        screen.getByRole("img", {
+          name: item.alt,
+        }),
+      ).toBeInTheDocument();
+    }
+  });
+
+  it("excludes unapproved photographs in public mode", () => {
+    render(<GallerySection showSlots={false} />);
+
+    const approved = galleryItems.filter(
+      (item) => item.approved && item.imageUrl,
+    );
+
+    for (const item of galleryItems) {
+      const image = screen.queryByRole("img", {
+        name: item.alt,
+      });
+
+      if (item.approved && item.imageUrl) {
+        expect(image).toBeInTheDocument();
+      } else {
+        expect(image).not.toBeInTheDocument();
+      }
+    }
+
+    if (approved.length === 0) {
+      expect(
+        screen.getByText("No approved photographs available."),
+      ).toBeInTheDocument();
+    }
+  });
+
+  it("renders approved contact actions and back-to-top navigation", () => {
+    render(<App />);
+
+    const section = screen.getByRole("region", {
+      name: /Beyond the structure\./i,
+    });
+
+    const entries = [
+      {
+        label: "Email",
+        value: contact.email,
+      },
+      {
+        label: "Phone",
+        value: contact.phone,
+      },
+      {
+        label: "LinkedIn",
+        value: contact.linkedin,
+      },
+    ];
+
+    for (const entry of entries) {
+      expect(
+        within(section).getByText(entry.label, {
+          exact: true,
+        }),
+      ).toBeInTheDocument();
+
+      if (entry.value) {
+        expect(
+          within(section).getByRole("link", {
+            name: entry.value,
+          }),
+        ).toBeInTheDocument();
+      }
+    }
+
+    if (!contact.cvUrl) {
+      expect(
+        within(section).queryByRole("link", {
+          name: "Download CV",
+        }),
+      ).not.toBeInTheDocument();
+    }
+
+    expect(
+      within(section).getByRole("link", {
+        name: "Back to top",
+      }),
+    ).toHaveAttribute("href", "#hero");
   });
 });

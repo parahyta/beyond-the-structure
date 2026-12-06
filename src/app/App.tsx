@@ -9,6 +9,8 @@ import { ExperienceSection } from "@/features/professional/ExperienceSection";
 import { AchievementsSection } from "@/features/professional/AchievementsSection";
 import { CertificationsSection } from "@/features/professional/CertificationsSection";
 import { SkillsSection } from "@/features/professional/SkillsSection";
+import { GallerySection } from "@/features/gallery/GallerySection";
+import { ContactSection } from "@/features/contact/ContactSection";
 
 export function App() {
   const { chapter, activeExperienceId } = useChapter();
@@ -20,10 +22,6 @@ export function App() {
       section.id !== "contact",
   );
 
-  const wideSections = sections.filter(
-    (section) => section.id === "gallery" || section.id === "contact",
-  );
-
   return (
     <>
       <Navigation chapter={chapter} />
@@ -31,16 +29,12 @@ export function App() {
       <PageLayout
         chapter={chapter}
         hero={<Hero />}
-        afterNarrative={wideSections.map((section) => (
-          <section
-            key={section.id}
-            id={section.id}
-            tabIndex={-1}
-            className="wide-section layout-placeholder"
-          >
-            <h2>{section.label}</h2>
-          </section>
-        ))}
+        afterNarrative={
+          <>
+            <GallerySection />
+            <ContactSection />
+          </>
+        }
       >
         {narrativeSections.map((section) => {
           switch (section.id) {
@@ -63,6 +57,7 @@ export function App() {
 
             case "certifications":
               return <CertificationsSection key={section.id} />;
+
             case "skills":
               return <SkillsSection key={section.id} />;
           }
