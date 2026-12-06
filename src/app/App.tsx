@@ -3,6 +3,8 @@ import { PageLayout } from "@/components/layout/PageLayout";
 import { sections } from "@/content/sections";
 import { useChapter } from "@/hooks/useChapter";
 import { Hero } from "@/features/hero/Hero";
+import { SummarySection } from "@/features/professional/SummarySection";
+import { EducationSection } from "@/features/professional/EducationSection";
 
 export function App() {
   const chapter = useChapter();
@@ -36,16 +38,27 @@ export function App() {
           </section>
         ))}
       >
-        {narrativeSections.map((section) => (
-          <section
-            key={section.id}
-            id={section.id}
-            tabIndex={-1}
-            className="content-section layout-placeholder"
-          >
-            <h2>{section.label}</h2>
-          </section>
-        ))}
+        {narrativeSections.map((section) => {
+          switch (section.id) {
+            case "summary":
+              return <SummarySection key={section.id} />;
+
+            case "education":
+              return <EducationSection key={section.id} />;
+
+            default:
+              return (
+                <section
+                  key={section.id}
+                  id={section.id}
+                  tabIndex={-1}
+                  className="content-section layout-placeholder"
+                >
+                  <h2>{section.label}</h2>
+                </section>
+              );
+          }
+        })}
       </PageLayout>
     </>
   );

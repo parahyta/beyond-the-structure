@@ -3,6 +3,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { profile } from "@/content/profile";
 import { App } from "@/app/App";
 import { sections } from "@/content/sections";
+import { education } from "@/content/education";
+import { professionalSummary } from "@/content/summary";
 
 afterEach(cleanup);
 
@@ -119,5 +121,27 @@ describe("App", () => {
         name: "Portrait placeholder, authentic photograph pending",
       }),
     ).toBeInTheDocument();
+  });
+
+  it("renders the complete professional summary", () => {
+    render(<App />);
+
+    const summary = screen.getByRole("region", {
+      name: /A foundation in/,
+    });
+
+    expect(summary).toHaveTextContent(professionalSummary);
+  });
+
+  it("renders all education information", () => {
+    render(<App />);
+
+    const educationSection = screen.getByRole("region", {
+      name: "The foundation.",
+    });
+
+    for (const value of Object.values(education)) {
+      expect(educationSection).toHaveTextContent(value);
+    }
   });
 });

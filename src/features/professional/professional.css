@@ -1,0 +1,91 @@
+/* Shared section label */
+
+.section-kicker {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+.section-kicker span {
+  color: var(--copper);
+}
+
+.section-kicker::after {
+  content: "";
+  height: 1px;
+  width: 44px;
+  flex-shrink: 0;
+  background: var(--border);
+}
+
+/* Editorial section headings */
+
+.content-section > h2 {
+  margin-bottom: 30px;
+}
+
+/* Professional summary */
+
+.summary-text {
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--muted-foreground);
+}
+
+/* Education */
+
+.education-period {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--primary);
+  margin-bottom: 22px;
+}
+
+.education-institution {
+  font-size: 23px;
+  line-height: 1.3;
+  margin-bottom: 20px;
+}
+
+.education-degree {
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 28px;
+}
+
+.education-details {
+  border-left: 2px solid var(--copper);
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.9;
+  color: var(--muted-foreground);
+}
+
+/* Large desktop */
+
+@media (min-width: 1500px) {
+  .summary-text {
+    font-size: 17px;
+  }
+
+  .content-section > h2 {
+    font-size: 44px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 760px) {
+  .section-kicker {
+    margin-bottom: 24px;
+  }
+
+  .summary-text {
+    font-size: 14px;
+    line-height: 1.9;
+  }
+}
