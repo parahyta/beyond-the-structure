@@ -20,7 +20,7 @@ function ArrowUpRight() {
   );
 }
 
-function ContactIcon({ label }: { label: "Email" | "Phone" | "LinkedIn" }) {
+function ContactIcon({ label }: { label: "Email" | "LinkedIn" }) {
   return (
     <svg
       viewBox="0 0 24 24"
@@ -36,10 +36,6 @@ function ContactIcon({ label }: { label: "Email" | "Phone" | "LinkedIn" }) {
           <rect x="2" y="4" width="20" height="16" rx="2" />
           <path d="m2 6 10 7L22 6" />
         </>
-      )}
-
-      {label === "Phone" && (
-        <path d="M8 3H5a2 2 0 0 0-2 2 17 17 0 0 0 16 16 2 2 0 0 0 2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2Z" />
       )}
 
       {label === "LinkedIn" && (
@@ -62,14 +58,11 @@ export function ContactSection() {
       url: contact.email ? `mailto:${contact.email}` : null,
     },
     {
-      label: "Phone",
-      value: contact.phone,
-      url: contact.phone ? `tel:${contact.phone.replace(/\s/g, "")}` : null,
-    },
-    {
       label: "LinkedIn",
       value: contact.linkedin,
-      url: contact.linkedin,
+      url: contact.linkedin
+        ? `https://${contact.linkedin.trim().replace(/^https?:\/\//i, "")}`
+        : null,
     },
   ] as const;
 
