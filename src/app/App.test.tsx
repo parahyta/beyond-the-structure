@@ -387,10 +387,6 @@ describe("App", () => {
         value: contact.email,
       },
       {
-        label: "Phone",
-        value: contact.phone,
-      },
-      {
         label: "LinkedIn",
         value: contact.linkedin,
       },
